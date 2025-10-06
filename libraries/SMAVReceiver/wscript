@@ -1,0 +1,11 @@
+def configure(conf):
+    conf.env.append_value('LIB', ['mbedtls'])
+    conf.env.append_value('LIBPATH', ['/usr/lib'])  # Adjust for mbedTLS path
+
+def build(bld):
+    bld.stlib(
+        source=['smav_receiver.c', 'common.c', 'crypto_utils.c', 'SMAVReceiver.cpp'],
+        target='SMAVReceiver',
+        includes=['.'],
+        use=['AP_HAL', 'mbedtls']
+    )
